@@ -16,6 +16,7 @@ model DivingCenter {
   name      String
   latitude  Float
   longitude Float
+  radiusKm  Float @default(2.5)
 }
 
 model Fish {

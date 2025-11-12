@@ -12,27 +12,32 @@ async function seed() {
             {
                 "name": "La Bombona Diving",
                 "longitude": 99.82786494391709,
-                "latitude": 10.09949848404374
+                "latitude": 10.09949848404374,
+                "radiusKm": 1.5
             },
             {
                 "name": "Coral Grand Divers",
                 "longitude": 99.82705089619611,
                 "latitude": 10.103286921162093,
+                "radiusKm": 2.5
             },
             {
                 "name": "Scuba Birds",
                 "longitude": 99.8225499878697,
                 "latitude": 10.08176692114223,
+                "radiusKm": 3
             },
             {
                 "name": "Sairee Cottage Diving",
                 "longitude": 99.82832599207734,
-                "latitude": 10.097139068851266
+                "latitude": 10.097139068851266,
+                "radiusKm": 2.8
             },
             {
                 "name": "Mojo Diver",
                 "longitude": 99.82729089627196,
-                "latitude": 10.10268799673875
+                "latitude": 10.10268799673875,
+                "radiusKm": 2
             }
         ]
     });
