@@ -6,7 +6,7 @@
  * sighting data for client consumption.
  */
 
-import {PrismaClient} from '../generated/prisma';
+import {Fish, PrismaClient} from '../generated/prisma';
 
 const prisma = new PrismaClient();
 
@@ -84,4 +84,21 @@ export const getFishById = async (id: string) => {
             timestamp: sighting.timestamp
         }))
     };
+};
+
+export const createFish = async (fish: Omit<Fish, 'id'>) => {
+    return await prisma.fish.create({
+        data: {
+            name: fish.name,
+            image: fish.image,
+            rarity: fish.rarity
+        }
+    });
+};
+
+export const updateFish = async (fish: Fish) => {
+    return await prisma.fish.update({
+        where: { id: fish.id },
+        data: fish
+    });
 };

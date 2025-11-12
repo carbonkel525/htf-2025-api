@@ -10,9 +10,10 @@
 import express from "express";
 import cors from "cors";
 import {getAllDivingCenters} from "./services/divingCenterService";
-import {getAllFish, getFishById} from "./services/fishService";
+import {createFish, getAllFish, getFishById, updateFish} from "./services/fishService";
 import {getAllTemperatureReadings, getTemperatureReadingsForSensorId} from "./services/temperatureReadingService";
 import {startFishSightingUpdates, startTemperatureSensorUpdates,} from "./services/scheduledJobService";
+import { createFishSighting } from "./services/fishSightingService";
 
 // Initialize Express application
 const app = express();
@@ -108,6 +109,36 @@ app.get("/api/temperatures/:id", async (req, res) => {
   } catch (error) {
     console.error("Error fetching temperature sensor by id:", error);
     res.status(500).json({error: "Failed to fetch temperature sensor"});
+  }
+});
+
+app.post("/api/fish", async (req, res) => {
+  try {
+    const fish = await createFish(req.body);
+    res.json(fish);
+  } catch (error) {
+    console.error("Error creating fish:", error);
+    res.status(500).json({ error: "Failed to create fish" });
+  }
+});
+
+app.put("/api/fish/:id", async (req, res) => {
+  try {
+    const fish = await updateFish(req.body);
+    res.json(fish);
+  } catch (error) {
+    console.error("Error updating fish:", error);
+    res.status(500).json({ error: "Failed to update fish" });
+  }
+});
+
+app.post("/api/fish-sightings", async (req, res) => {
+  try {
+    const fishSighting = await createFishSighting(req.body);
+    res.json(fishSighting);
+  } catch (error) {
+    console.error("Error creating fish sighting:", error);
+    res.status(500).json({ error: "Failed to create fish sighting" });
   }
 });
 

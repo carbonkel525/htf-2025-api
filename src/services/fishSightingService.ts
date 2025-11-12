@@ -6,7 +6,7 @@
  * of recent sightings for each fish species.
  */
 
-import {FishRarity, PrismaClient} from '../generated/prisma';
+import {FishRarity, FishSighting, PrismaClient} from '../generated/prisma';
 import {randomPointInCircle} from './geoPointService';
 
 const prisma = new PrismaClient();
@@ -91,3 +91,9 @@ export const updateFishSightings = async (rarity: FishRarity) => {
 
     console.log(`Updated sightings for ${fishToUpdate.length} out of ${allFish.length} ${rarity} fish at ${new Date().toISOString()}`);
 };
+
+export const createFishSighting = async (fishSighting: Omit<FishSighting, 'id'>) => {
+    return await prisma.fishSighting.create({
+        data: fishSighting
+    });
+}
